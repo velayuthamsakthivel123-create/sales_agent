@@ -1,0 +1,24 @@
+AM Cross-Sell/Upsell Opportunity Engine — verification status
+
+Static verification: Python compilation was attempted but could not run because python.exe is unavailable in this environment.
+
+Dataset-driven execution: not run. The workspace did not contain customers.csv, products.csv, entitlements.csv, or transactions.csv. No customer recommendations or model results can be verified until those files are supplied.
+
+Implemented safeguards and expected behavior:
+- Active/current entitlements count as owned; expired ownership is configurable and defaults to false.
+- Owned products are excluded from cross-sell and upsell results.
+- Cross-sell compatibility can be restricted in configuration; unconfigured source/target pairs are permitted.
+- Upsells only use explicitly configured upgrade relationships, so no tier is guessed from product names.
+- Customer statuses listed in ineligible_statuses are excluded.
+- Missing descriptive fields yield a zero cosine matching score rather than fabricated profile features.
+- A cosine similarity relevance baseline is used; no labeled purchase data or accuracy claims are generated.
+
+Recommended integration cases to run once datasets are supplied:
+1. A customer owning Firewall receives Backup when both are eligible and the configured rule exists.
+2. Basic Firewall receives Advanced Firewall only when that exact upgrade relationship is configured.
+3. An active entitlement prevents recommending the same product.
+4. A configured incompatible target is not recommended.
+5. Expired entitlement behavior follows expired_entitlement_counts_as_owned.
+6. Empty transaction history does not prevent scoring.
+7. Recommendations sort by matching score and recommendation score.
+8. Customers with ineligible statuses are excluded; missing optional profile fields score safely.

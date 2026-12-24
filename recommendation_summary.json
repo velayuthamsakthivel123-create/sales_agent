@@ -1,0 +1,9 @@
+{
+  "total_recommendations": 0,
+  "cross_sell_count": 0,
+  "upsell_count": 0,
+  "high_matching_score_recommendations": 0,
+  "customer_wise_recommendations": {},
+  "generation_status": "placeholder: input datasets were not present in the workspace",
+  "matching_model": "cosine similarity baseline; relevance score is not purchase probability"
+}
